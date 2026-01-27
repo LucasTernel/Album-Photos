@@ -1,66 +1,86 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📸 Album Photos
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![LARAVEL](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
-## About Laravel
+> **Album Photos** est une application web dynamique permettant de stocker, visualiser et organiser une galerie d'images personnelle. Ce projet a été conçu pour mettre en pratique les interactions entre PHP et une base de données MySQL (upload de fichiers, affichage dynamique, gestion CRUD).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🎯 Fonctionnalités
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* 📤 **Upload d'images** : Interface d'ajout de fichiers (JPG, PNG, GIF) avec vérification des extensions.
+* 🖼️ **Galerie Responsive** : Affichage des photos sous forme de grille adaptative (CSS Grid/Flexbox).
+* 🔍 **Vue Détail** : Affichage des images en taille réelle.
+* 🗑️ **Gestion** : Possibilité de supprimer des images de la galerie (suppression en BDD et du fichier serveur).
+* 💾 **Persistance** : Stockage des chemins et métadonnées en base de données MySQL.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🛠️ Stack Technique
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+* **Back-End** : PHP 8 (Natif)
+* **Base de données** : MySQL
+* **Front-End** : Laravel / Blade / CSS3
+* **Environnement de Dev** : WAMP / Laragon (Apache)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 🚀 Installation et Lancement
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Pour tester le projet en local sur votre machine :
 
-### Premium Partners
+### 1. Cloner le dépôt
+Rendez-vous dans votre dossier serveur `www` (WAMP) ou `htdocs` (XAMPP) et lancez la commande suivante :
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+git clone https://github.com/LucasTernel/Album-Photos.git
+```
 
-## Contributing
+### 2. Configuration de la Base de Données
+1. Ouvrez **phpMyAdmin** (généralement sur `http://localhost/phpmyadmin`).
+2. Créez une nouvelle base de données nommée : `album_photos`.
+3. Cliquez sur l'onglet **Importer**.
+4. Sélectionnez le fichier SQL situé à la racine du projet : `database.sql`.
+5. Cliquez sur **Exécuter** pour créer les tables.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Connexion
+Vérifiez les paramètres de connexion dans votre fichier de configuration PHP (souvent `db.php` ou en haut de `index.php`) :
 
-## Code of Conduct
+```php
+// Exemple de configuration (à adapter selon votre WAMP/XAMPP)
+$host = 'localhost';
+$dbname = 'album_photos';
+$username = 'root';
+$password = ''; // Souvent vide sur WAMP, 'root' sur MAMP
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Accès
+Ouvrez votre navigateur et accédez à l'URL suivante :
+`http://localhost/Album-Photos`
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 📂 Structure du Projet
 
-## License
+```text
+Album-Photos/
+├── css/             # Feuilles de style (style.css)
+├── img/             # Dossier de stockage des uploads
+├── includes/        # Fichiers PHP réutilisables (header, footer, db)
+├── index.php        # Page d'accueil (Galerie)
+├── upload.php       # Script de traitement d'envoi
+├── delete.php       # Script de suppression
+├── database.sql     # Structure SQL à importer
+└── README.md        # Documentation
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 👤 Auteur
+
+**Lucas Ternel**
+
+* 🌍 [Mon Portfolio](https://lucasternel.com)
+* 💼 [LinkedIn](https://www.linkedin.com/in/lucas-ternel-9017762bb/)
+* 🐙 [GitHub](https://github.com/LucasTernel)
